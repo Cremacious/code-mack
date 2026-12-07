@@ -1,4 +1,5 @@
-import { Smartphone, Globe, Cloud, Check } from 'lucide-react';
+import Link from 'next/link';
+import { Smartphone, Globe, Cloud, Check, ArrowRight } from 'lucide-react';
 import { Reveal } from '@/components/Reveal';
 import { SectionHeading } from '@/components/section-heading';
 import { Bubble, Wave } from '@/components/decor';
@@ -13,6 +14,7 @@ const SERVICES = [
     description:
       'From idea to the App Store and Google Play. Design, development, testing and publishing, the same way we publish our own apps.',
     features: ['App design and development', 'App Store and Google Play publishing', 'Updates and support after launch'],
+    more: { href: '/app-development-sarasota', label: 'App development in Sarasota' },
   },
   {
     icon: Globe,
@@ -23,6 +25,7 @@ const SERVICES = [
     description:
       'Custom, mobile-first websites for local businesses, plus full web apps with accounts, dashboards and databases.',
     features: ['Custom design, no templates', 'Built-in SEO and fast load times', 'Booking, forms, logins and more'],
+    more: { href: '/web-design-sarasota', label: 'Website design in Sarasota' },
   },
   {
     icon: Cloud,
@@ -33,6 +36,7 @@ const SERVICES = [
     description:
       'Tired of paying Squarespace or Wix every month? We host your site for a low monthly fee and keep it fast and secure.',
     features: ['Simple, low monthly fee', 'Domain, SSL and uptime handled', 'Help with changes when you need it'],
+    more: { href: '/web-design-sarasota', label: 'Moving off Squarespace or Wix' },
   },
 ];
 
@@ -56,7 +60,7 @@ export function Services() {
         />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-14">
-          {SERVICES.map(({ icon: Icon, title, tint, iconColor, tick, description, features }, i) => (
+          {SERVICES.map(({ icon: Icon, title, tint, iconColor, tick, description, features, more }, i) => (
             <Reveal key={title} delay={i * 120}>
               <div
                 className={`bg-white text-[color:var(--ink)] rounded-[32px] p-8 h-full shadow-[0_8px_0_rgba(3,20,60,.25)] ${i === 1 ? 'md:translate-y-6' : ''}`}
@@ -76,6 +80,9 @@ export function Services() {
                     </li>
                   ))}
                 </ul>
+                <Link href={more.href} className="inline-flex items-center gap-1.5 mt-6 font-extrabold text-[14.5px] hover:underline" style={{ color: iconColor }}>
+                  {more.label} <ArrowRight className="w-4 h-4" />
+                </Link>
               </div>
             </Reveal>
           ))}

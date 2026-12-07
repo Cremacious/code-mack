@@ -1,6 +1,7 @@
 import { SITE } from '@/lib/site';
 import { APPS, availableOn, storeLinks, type App } from '@/lib/apps';
 import { ALL_PROJECTS, PERSONAL_PROJECTS } from '@/lib/projects';
+import type { LocalService } from '@/lib/local-services';
 
 // Stable ids so every page (and the app sites themselves) can point at the
 // same CodeMack entities. App sites should reference ORG_ID in their own JSON-LD.
@@ -13,6 +14,14 @@ const appId = (app: App) => `${appUrl(app)}#app`;
 
 function appType(app: App) {
   return app.websiteUrl && !app.appStoreUrl && !app.playStoreUrl ? 'WebApplication' : 'MobileApplication';
+}
+
+function areaServed() {
+  return [
+    ...SITE.serviceAreas.map((name) => ({ '@type': 'City', name: `${name}, FL` })),
+    { '@type': 'State', name: 'Florida' },
+    { '@type': 'Country', name: 'United States' },
+  ];
 }
 
 function founderNode() {
@@ -49,13 +58,9 @@ export function organizationJsonLd() {
           addressRegion: SITE.region,
           addressCountry: SITE.country,
         },
-        areaServed: [
-          { '@type': 'City', name: 'Sarasota' },
-          { '@type': 'City', name: 'Bradenton' },
-          { '@type': 'City', name: 'Venice' },
-          { '@type': 'State', name: 'Florida' },
-          { '@type': 'Country', name: 'United States' },
-        ],
+        areaServed: areaServed(),
+        ...(SITE.email ? { email: SITE.email } : {}),
+        ...(SITE.phone ? { telephone: SITE.phone } : {}),
         knowsAbout: ['Mobile app development', 'iOS app development', 'Android app development', 'Web development', 'Website hosting', 'Next.js', 'React'],
         // sameAs is only for profiles that ARE CodeMack. App listings are linked
         // as products below, not as sameAs.
@@ -169,3 +174,39 @@ export function projectsJsonLd() {
   };
 }
 
+
+export function localServiceJsonLd(service: LocalService) {
+  const url = `${SITE.url}/${service.slug}`;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Service',
+        '@id': `${url}#service`,
+        name: `${service.serviceName} in ${SITE.city}, FL`,
+        serviceType: service.serviceName,
+        description: service.metaDescription,
+        url,
+        provider: { '@id': ORG_ID },
+        areaServed: areaServed(),
+      },
+      { '@type': 'Organization', '@id': ORG_ID, name: SITE.name, url: SITE.url },
+      {
+        '@type': 'FAQPage',
+        '@id': `${url}#faq`,
+        mainEntity: service.faqs.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a },
+        })),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'CodeMack', item: SITE.url },
+          { '@type': 'ListItem', position: 2, name: service.title, item: url },
+        ],
+      },
+    ],
+  };
+}

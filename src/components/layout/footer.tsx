@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { MapPin } from 'lucide-react';
 import { APPS } from '@/lib/apps';
 import { PERSONAL_PROJECTS } from '@/lib/projects';
 import { SITE } from '@/lib/site';
@@ -19,6 +20,18 @@ export function Footer() {
             <p className="text-white/75 font-semibold text-[14.5px] leading-relaxed mt-2.5 max-w-[280px]">
               App and web development studio in {SITE.city}, Florida. Apps, websites and affordable hosting.
             </p>
+            <address className="not-italic text-white/75 font-semibold text-[14.5px] leading-relaxed mt-4 space-y-1">
+              <p className="flex items-center gap-1.5 text-white font-bold">
+                <MapPin className="w-4 h-4 text-[color:var(--sun)]" /> {SITE.city}, {SITE.region}
+              </p>
+              <p className="max-w-[280px]">Serving {SITE.serviceAreas.slice(0, 4).join(', ')} and the Suncoast.</p>
+              {SITE.email && (
+                <p><a href={`mailto:${SITE.email}`} className={linkClass}>{SITE.email}</a></p>
+              )}
+              {SITE.phone && (
+                <p><a href={`tel:${SITE.phone.replace(/[^+\d]/g, '')}`} className={linkClass}>{SITE.phone}</a></p>
+              )}
+            </address>
           </div>
 
           <nav aria-label="Our apps">
@@ -52,6 +65,8 @@ export function Footer() {
             <p className={headClass}>CodeMack</p>
             <ul className="space-y-2">
               <li><Link href="/#services" className={linkClass}>Services</Link></li>
+              <li><Link href="/app-development-sarasota" className={linkClass}>App development in Sarasota</Link></li>
+              <li><Link href="/web-design-sarasota" className={linkClass}>Web design in Sarasota</Link></li>
               <li><Link href="/#how" className={linkClass}>How it works</Link></li>
               <li><Link href="/projects" className={linkClass}>All apps and sites</Link></li>
               <li><Link href="/#contact" className={linkClass}>Get a quote</Link></li>

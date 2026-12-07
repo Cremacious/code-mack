@@ -11,6 +11,14 @@ export const SITE = {
   city: 'Sarasota',
   region: 'FL',
   country: 'US',
+  // Towns we meet clients in. Shown on the Sarasota service pages and footer,
+  // and listed as areaServed in structured data. Keep in step with the
+  // Google Business Profile service area.
+  serviceAreas: ['Sarasota', 'Bradenton', 'Lakewood Ranch', 'Venice', 'Osprey', 'Nokomis', 'North Port', 'Siesta Key', 'Longboat Key'],
+  // Public contact details for the footer. Leave null to hide. Use the same
+  // email and phone as the Google Business Profile.
+  email: null as string | null,
+  phone: null as string | null,
   // Not shown on the page. Only used in structured data so search engines
   // can connect the founder's name to CodeMack.
   founder: 'Chris Mackall',
