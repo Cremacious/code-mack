@@ -1,54 +1,30 @@
 'use client';
 
 import { useState } from 'react';
+import { Check, Send } from 'lucide-react';
 import { Reveal } from '@/components/Reveal';
+import { Bubble } from '@/components/decor';
 
+const NEEDS = ['An app', 'A website', 'Hosting', 'Not sure yet'];
+const PERKS = ['A clear price for your project', 'A timeline estimate', 'Hosting options if you need them', 'No obligation, no pressure'];
 
-function MapIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z" /><circle cx="12" cy="10" r="3" />
-    </svg>
-  );
-}
-
-function ClockIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" />
-    </svg>
-  );
-}
-
-function SendIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <line x1="22" y1="2" x2="11" y2="13" /><polygon points="22 2 15 22 11 13 2 9 22 2" />
-    </svg>
-  );
-}
-
-function Field({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <div>
-      <label className="block text-sm font-semibold text-white/90 mb-2">{label}</label>
-      {children}
-    </div>
-  );
-}
+const inputClass =
+  'w-full rounded-2xl bg-[color:var(--sky)] border-2 border-transparent px-4 py-3.5 font-semibold text-[color:var(--ink)] placeholder:text-[#7d93b8] focus:outline-none focus:border-[color:var(--ocean)] focus:bg-white transition-colors';
 
 export function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' });
+  const [need, setNeed] = useState<string | null>(null);
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStatus('sending');
     try {
+      const message = need ? `Looking for: ${need}\n\n${form.message}` : form.message;
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, message }),
       });
       if (!res.ok) throw new Error('Failed');
       setStatus('sent');
@@ -58,167 +34,118 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="relative py-28">
-      <div className="max-w-6xl mx-auto px-6 relative">
-
-        <Reveal>
-          <div className="text-center mb-16">
-            <p className="font-display text-xs font-bold tracking-[0.22em] uppercase mb-3" style={{ color: 'var(--seafoam)' }}>
-              Get in touch
-            </p>
-            <h2 className="font-display text-4xl md:text-5xl font-extrabold text-white tracking-tight mb-4">
-              Let&rsquo;s build something.
-            </h2>
-            <p className="text-white/90 text-lg max-w-xl mx-auto">
-              Tell me about your project and I&rsquo;ll get back to you within 24 hours.
-            </p>
-          </div>
-        </Reveal>
-
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-
-          {/* Sidebar */}
-          <div className="space-y-4">
-            <Reveal variant="left">
-              <div className="glass-card rounded-2xl p-6 flex items-start gap-4">
-                <div
-                  className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
-                  style={{ background: 'rgba(143, 212, 255, 0.16)', color: 'var(--seafoam)' }}
-                >
-                  <MapIcon />
+    <section id="contact" className="relative pt-14 pb-28">
+      <div className="max-w-[1180px] mx-auto px-5 sm:px-7">
+        <Reveal variant="scale">
+          <div className="grid lg:grid-cols-[.9fr_1.1fr] rounded-[40px] overflow-hidden shadow-[0_10px_0_rgba(11,46,107,.08),0_40px_80px_-40px_rgba(11,46,107,.5)]">
+            <div
+              className="relative overflow-hidden text-white p-8 sm:p-12"
+              style={{ background: 'linear-gradient(150deg, #ff9a6b, #ff7a59 45%, #ff6b8a)' }}
+            >
+              <Bubble size={120} style={{ right: -30, bottom: -30 }} />
+              <Bubble size={40} motion="bob2" style={{ right: 110, bottom: 90 }} />
+              <h2 className="font-display font-extrabold text-[38px] sm:text-[46px] leading-[1.04]">Let&rsquo;s build your project.</h2>
+              <p className="text-[17.5px] leading-relaxed font-semibold mt-3.5 text-white/95">
+                Need an app, a website, or a cheaper home for the site you already have? Tell us about it.
+              </p>
+              <ul className="mt-7 grid gap-3">
+                {PERKS.map((p) => (
+                  <li key={p} className="flex items-center gap-3 font-extrabold text-[15.5px]">
+                    <span className="w-[30px] h-[30px] rounded-full bg-white/25 grid place-items-center">
+                      <Check className="w-4 h-4" strokeWidth={3} />
+                    </span>
+                    {p}
+                  </li>
+                ))}
+              </ul>
+              <div className="flex flex-wrap gap-3 mt-8 relative">
+                <div className="bg-white/20 rounded-[18px] px-4 py-3 font-extrabold text-sm">
+                  <span className="block font-bold text-xs opacity-85">Based in</span>Sarasota, FL
                 </div>
-                <div>
-                  <p className="text-white font-bold text-sm">Based in</p>
-                  <p className="text-white/90 text-sm mt-0.5">Sarasota, Florida</p>
-                  <p className="text-white/70 text-xs mt-0.5">Available for local and remote work</p>
+                <div className="bg-white/20 rounded-[18px] px-4 py-3 font-extrabold text-sm">
+                  <span className="block font-bold text-xs opacity-85">We reply</span>Within 24 hours
                 </div>
               </div>
-            </Reveal>
+            </div>
 
-            <Reveal variant="left" delay={120}>
-              <div className="glass-card rounded-2xl p-6 flex items-start gap-4">
-                <div
-                  className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
-                  style={{ background: 'rgba(255, 210, 138, 0.16)', color: 'var(--sand)' }}
-                >
-                  <ClockIcon />
-                </div>
-                <div>
-                  <p className="text-white font-bold text-sm">Response time</p>
-                  <p className="text-white/90 text-sm mt-0.5">Within 24 hours</p>
-                  <p className="text-white/70 text-xs mt-0.5">Or 1 business day</p>
-                </div>
-              </div>
-            </Reveal>
-
-            <Reveal variant="left" delay={240}>
-              <div className="glass-card rounded-2xl p-6">
-                <p className="text-white/85 text-xs uppercase tracking-[0.2em] font-bold mb-3 font-display">
-                  Free quote includes
-                </p>
-                <ul className="space-y-2.5 text-sm text-white/90">
-                  {['Project timeline estimate', 'Itemized pricing breakdown', 'Tech stack recommendation', 'No obligation, no pressure'].map(s => (
-                    <li key={s} className="flex items-center gap-2.5">
-                      <span
-                        className="w-1.5 h-1.5 rounded-full shrink-0"
-                        style={{ background: 'var(--seafoam)', boxShadow: '0 0 6px var(--seafoam)' }}
-                      />
-                      {s}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
-          </div>
-
-          {/* Form */}
-          <div className="lg:col-span-2">
-            <Reveal variant="right">
+            <div className="bg-white p-8 sm:p-12">
               {status === 'sent' ? (
-                <div className="glass-card rounded-3xl p-12 flex flex-col items-center justify-center text-center min-h-[420px]">
-                  <div
-                    className="w-16 h-16 rounded-full flex items-center justify-center mb-6"
-                    style={{ background: 'rgba(143, 212, 255, 0.2)', color: 'var(--seafoam)' }}
-                  >
-                    <SendIcon />
+                <div className="h-full min-h-[380px] flex flex-col items-center justify-center text-center">
+                  <div className="w-16 h-16 rounded-full grid place-items-center bg-[color:var(--sky)] text-[color:var(--ocean)] mb-5">
+                    <Send className="w-7 h-7" />
                   </div>
-                  <h3 className="font-display text-2xl font-bold text-white mb-2">Message sent!</h3>
-                  <p className="text-white/90">Thanks for reaching out. I&rsquo;ll be in touch within 24 hours.</p>
+                  <h3 className="font-display font-extrabold text-2xl mb-2">Message sent!</h3>
+                  <p className="font-semibold text-[color:var(--ink-2)]">Thanks for reaching out. We&rsquo;ll be in touch within 24 hours.</p>
                 </div>
               ) : (
-                <form
-                  onSubmit={handleSubmit}
-                  className="glass-card rounded-3xl p-7 sm:p-8 space-y-5"
-                  style={{ boxShadow: '0 30px 80px -30px rgba(0,0,0,0.5)' }}
-                >
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <Field label="Name">
+                <form onSubmit={handleSubmit} className="grid gap-[18px]">
+                  <fieldset>
+                    <legend className="font-extrabold text-sm mb-2">What do you need?</legend>
+                    <div className="flex flex-wrap gap-2">
+                      {NEEDS.map((n) => {
+                        const on = need === n;
+                        return (
+                          <button
+                            key={n}
+                            type="button"
+                            aria-pressed={on}
+                            onClick={() => setNeed(on ? null : n)}
+                            className={`font-extrabold text-[13.5px] px-3.5 py-2 rounded-full transition-colors ${
+                              on ? 'bg-[color:var(--ink)] text-white' : 'bg-[color:var(--sky)] text-[color:var(--ink-2)] hover:text-[color:var(--ink)]'
+                            }`}
+                          >
+                            {n}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </fieldset>
+                  <div className="grid sm:grid-cols-2 gap-4">
+                    <label className="block">
+                      <span className="block font-extrabold text-sm mb-2">Name</span>
                       <input
                         type="text"
                         required
                         value={form.name}
-                        onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
+                        onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
                         placeholder="Your name"
-                        className="w-full px-4 py-3 rounded-xl bg-white/[0.08] border border-white/15 text-white placeholder-white/55 focus:outline-none focus:border-white/40 focus:bg-white/[0.12] transition-all text-sm"
+                        className={inputClass}
                       />
-                    </Field>
-                    <Field label="Email">
+                    </label>
+                    <label className="block">
+                      <span className="block font-extrabold text-sm mb-2">Email</span>
                       <input
                         type="email"
                         required
                         value={form.email}
-                        onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
-                        placeholder="your@email.com"
-                        className="w-full px-4 py-3 rounded-xl bg-white/[0.08] border border-white/15 text-white placeholder-white/55 focus:outline-none focus:border-white/40 focus:bg-white/[0.12] transition-all text-sm"
+                        onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
+                        placeholder="you@email.com"
+                        className={inputClass}
                       />
-                    </Field>
+                    </label>
                   </div>
-
-                  <Field label="Message">
+                  <label className="block">
+                    <span className="block font-extrabold text-sm mb-2">Message</span>
                     <textarea
                       required
                       rows={5}
                       value={form.message}
-                      onChange={e => setForm(f => ({ ...f, message: e.target.value }))}
-                      placeholder="Tell me about your project! What you need, your timeline, and any other details. The more info you can provide, the better I can understand your needs and provide an accurate quote."
-                      className="w-full px-4 py-3 rounded-xl bg-white/[0.08] border border-white/15 text-white placeholder-white/55 focus:outline-none focus:border-white/40 focus:bg-white/[0.12] transition-all resize-none text-sm leading-relaxed"
+                      onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
+                      placeholder="Tell us about your project: an app, a new website, or hosting for an existing site."
+                      className={`${inputClass} resize-none`}
                     />
-                  </Field>
-
-                  <button
-                    type="submit"
-                    disabled={status === 'sending'}
-                    className="w-full py-4 rounded-2xl font-bold text-base transition-all hover:scale-[1.02] active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-                    style={{
-                      background: 'linear-gradient(135deg, #ffd28a, #ff8a6b)',
-                      color: '#3a1a0f',
-                      boxShadow: '0 14px 36px -10px rgba(255,138,107,0.55)',
-                    }}
-                  >
-                    {status === 'sending' ? (
-                      <>
-                        <span
-                          className="w-4 h-4 border-2 rounded-full animate-spin"
-                          style={{ borderColor: 'rgba(58,26,15,0.25)', borderTopColor: '#3a1a0f' }}
-                        />
-                        Sending...
-                      </>
-                    ) : (
-                      <><SendIcon /> Send Message</>
-                    )}
-                  </button>
-
+                  </label>
                   {status === 'error' && (
-                    <p className="text-red-400 text-sm text-center">
-                      Something went wrong. Please try again or email me directly.
-                    </p>
+                    <p className="text-sm font-bold text-[#c2410c]">Something went wrong. Please try again, or email us directly.</p>
                   )}
+                  <button type="submit" disabled={status === 'sending'} className="btn btn-coral w-full disabled:opacity-70">
+                    {status === 'sending' ? 'Sending…' : <>Send message <Send className="w-4 h-4" /></>}
+                  </button>
                 </form>
               )}
-            </Reveal>
+            </div>
           </div>
-
-        </div>
+        </Reveal>
       </div>
     </section>
   );

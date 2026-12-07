@@ -9,23 +9,26 @@ export type Project = {
   imagePath: string;
   category: 'personal' | 'example';
   type?: string;
+  short: string; // one-line blurb for showcase cards
 };
 
 // ─── PERSONAL PROJECTS ───────────────────────────────────────────
 // Reorder this array to change display order. Add new objects to add projects.
 export const PERSONAL_PROJECTS: Project[] = [
+  // Beehive Books is hidden for now. Add live web products here.
   {
-    title: 'Beehive Books',
+    title: 'Honeythorn Press',
     description:
-      'A fully custom online reading and community platform. Users can discover books, track their reading progress, join book clubs, and connect with other readers. Built from scratch with a full backend, database, and authentication system.',
-    tech: ['Next.js', 'TypeScript', 'PostgreSQL', 'Drizzle ORM', 'User Auth', 'Full Stack'],
-    liveUrl: 'https://www.beehive-books.app',
-    githubUrl: 'https://github.com/Cremacious/beehive-books',
+      'Website for Honeythorn, a writing services company and independent press that helps authors from brainstorm to published book, with services, resources, a books catalog and a contact page.',
+    tech: ['Custom design', 'Mobile-first', 'SEO'],
+    liveUrl: 'https://www.honeythornpress.com/',
+    githubUrl: null,
     status: 'Live',
     statusColor: 'bg-emerald-400/20 text-emerald-300',
-    imagePath: '/images/portfolio/beehive.png',
+    imagePath: '/images/portfolio/honeythorn.png',
     category: 'personal',
-    type: 'Full Stack Application',
+    type: 'Live website',
+    short: 'Writing services and an independent press, helping authors from brainstorm to published book.',
   },
 ];
 
@@ -43,6 +46,8 @@ export const EXAMPLE_SITES: Project[] = [
     statusColor: 'bg-sky-400/20 text-sky-300',
     imagePath: '/images/portfolio/dashboard2.png',
     category: 'example',
+    type: 'Example web app',
+    short: 'Live charts, KPI cards and product management in one responsive dashboard.',
   },
   {
     title: 'Restaurant Site',
@@ -55,6 +60,8 @@ export const EXAMPLE_SITES: Project[] = [
     statusColor: 'bg-sky-400/20 text-sky-300',
     imagePath: '/images/portfolio/oleander.png',
     category: 'example',
+    type: 'Example site',
+    short: 'Menu, reservations, location and a photo gallery for a food business.',
   },
   {
     title: 'Portfolio Site',
@@ -67,6 +74,8 @@ export const EXAMPLE_SITES: Project[] = [
     statusColor: 'bg-sky-400/20 text-sky-300',
     imagePath: '/images/portfolio/art-portfolio.png',
     category: 'example',
+    type: 'Example site',
+    short: 'Full-screen gallery, about page and contact form for creatives.',
   },
 ];
 

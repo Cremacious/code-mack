@@ -1,25 +1,23 @@
 import { Navbar } from '@/components/layout/navbar';
 import { Footer } from '@/components/layout/footer';
 import { Hero } from '@/components/sections/hero';
-import { About } from '@/components/sections/about';
-import { Projects } from '@/components/sections/projects';
-import { Why } from '@/components/sections/why';
+import { Showcase } from '@/components/sections/showcase';
+import { Services } from '@/components/sections/services';
+import { Steps } from '@/components/sections/steps';
 import { Contact } from '@/components/sections/contact';
-import { LightRays, Plankton, Bubbles } from '@/components/ambient/ocean-ambient';
+import { JsonLd } from '@/components/json-ld';
+import { organizationJsonLd } from '@/lib/structured-data';
 
 export default function Home() {
   return (
     <>
-      <div className="ocean-bg" />
-      <LightRays />
-      <Plankton count={50} />
-      <Bubbles count={26} />
+      <JsonLd data={organizationJsonLd()} />
       <Navbar />
       <main>
         <Hero />
-        <About />
-        <Projects />
-        <Why />
+        <Showcase />
+        <Services />
+        <Steps />
         <Contact />
       </main>
       <Footer />

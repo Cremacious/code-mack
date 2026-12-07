@@ -1,172 +1,94 @@
-import { Globe, Zap, Code2, Server, Check } from 'lucide-react';
+import { Smartphone, Globe, Cloud, Check } from 'lucide-react';
+import { Reveal } from '@/components/Reveal';
+import { SectionHeading } from '@/components/section-heading';
+import { Bubble, Wave } from '@/components/decor';
 
 const SERVICES = [
   {
+    icon: Smartphone,
+    title: 'Mobile apps',
+    tint: '#ffe2d2',
+    iconColor: '#e2552f',
+    tick: 'var(--coral)',
+    description:
+      'From idea to the App Store and Google Play. Design, development, testing and publishing, the same way we publish our own apps.',
+    features: ['App design and development', 'App Store and Google Play publishing', 'Updates and support after launch'],
+  },
+  {
     icon: Globe,
-    title: 'Static Site',
-    price: 'From $100',
+    title: 'Websites & web apps',
+    tint: '#dff3ff',
+    iconColor: 'var(--ocean)',
+    tick: 'var(--ocean)',
     description:
-      'A professionally designed website for businesses that need a great online presence without complex features. Perfect for restaurants, portfolios, salons, contractors, and local businesses.',
-    features: [
-      'Custom design — no templates',
-      'Mobile-first, fully responsive',
-      'Multi-page or single-page layout',
-      'Contact form',
-      'SEO optimized',
-      'Free domain name for the first year*',
-    ],
-    note: '*Includes standard domains (up to $20/yr value). Premium domain pricing may vary.',
-    accent: 'text-sky-300',
-    highlight: false,
+      'Custom, mobile-first websites for local businesses, plus full web apps with accounts, dashboards and databases.',
+    features: ['Custom design, no templates', 'Built-in SEO and fast load times', 'Booking, forms, logins and more'],
   },
   {
-    icon: Zap,
-    title: 'Functional Site',
-    price: 'From $150',
+    icon: Cloud,
+    title: 'Low-cost hosting',
+    tint: '#e6f9d8',
+    iconColor: '#3f9a1f',
+    tick: '#4caf50',
     description:
-      'A site that does more than display information. Ideal for businesses that need interactive features, data displays, dashboards, booking flows, or custom tools.',
-    features: [
-      'Everything in Static Site',
-      'Interactive components and logic',
-      'Admin panels and dashboards',
-      'Forms with real data handling',
-      'Filtering, search, and sorting',
-      'Third-party integrations',
-    ],
-    note: 'Final price depends on the complexity and scope of your project.',
-    accent: 'text-emerald-300',
-    highlight: true,
-  },
-  {
-    icon: Code2,
-    title: 'Full Stack App',
-    price: 'From $300',
-    description:
-      'A fully custom web application with its own database, user accounts, and business logic. Built for products and platforms that need to store, manage, and serve real data.',
-    features: [
-      'Everything in Functional Site',
-      'Database design and setup',
-      'User accounts and authentication',
-      'Admin and content management',
-      'Payment processing with Stripe',
-      'Scalable architecture from day one',
-    ],
-    note: 'Final price depends on the complexity and scope of your project.',
-    accent: 'text-purple-300',
-    highlight: false,
+      'Tired of paying Squarespace or Wix every month? We host your site for a low monthly fee and keep it fast and secure.',
+    features: ['Simple, low monthly fee', 'Domain, SSL and uptime handled', 'Help with changes when you need it'],
   },
 ];
 
 export function Services() {
   return (
-    <section id="services" className="py-24 relative">
-      <div className="max-w-6xl mx-auto px-6">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4 font-(family-name:--font-outfit)">
-            Services
-          </h2>
-          <p className="text-white/90 text-lg max-w-xl mx-auto">
-            Every project is built from scratch, designed to perform, and handed
-            over to you. No ongoing platform fees.
-          </p>
-        </div>
+    <section
+      id="services"
+      className="relative overflow-hidden text-white pt-36 pb-40"
+      style={{ background: 'linear-gradient(180deg, #1a78d8, #0f5cb8 60%, #0b4a9c)' }}
+    >
+      <Wave position="top" shape="b" />
+      <Bubble size={60} style={{ left: '5%', top: '30%' }} />
+      <Bubble size={26} motion="bob2" style={{ left: '20%', top: '16%' }} />
+      <Bubble size={100} motion="bob3" style={{ right: '4%', top: '22%' }} />
 
-        {/* Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-          {SERVICES.map(
-            ({
-              icon: Icon,
-              title,
-              price,
-              description,
-              features,
-              note,
-              accent,
-              highlight,
-            }) => (
+      <div className="relative max-w-[1180px] mx-auto px-5 sm:px-7">
+        <SectionHeading
+          light
+          title="Apps, websites, and a home for them."
+          intro="Every project is quoted on its own. Tell us what you need and we'll send a clear price, with no packages to squeeze into."
+        />
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-14">
+          {SERVICES.map(({ icon: Icon, title, tint, iconColor, tick, description, features }, i) => (
+            <Reveal key={title} delay={i * 120}>
               <div
-                key={title}
-                className={`relative rounded-3xl p-8 flex flex-col transition-all hover:-translate-y-1 ${
-                  highlight
-                    ? 'bg-white/15 border border-white/30 shadow-2xl shadow-black/20'
-                    : 'glass-card'
-                }`}
+                className={`bg-white text-[color:var(--ink)] rounded-[32px] p-8 h-full shadow-[0_8px_0_rgba(3,20,60,.25)] ${i === 1 ? 'md:translate-y-6' : ''}`}
               >
-                {highlight && (
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-emerald-400 text-black text-xs font-bold">
-                    Most Popular
-                  </div>
-                )}
-
-                <div className="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center mb-6">
-                  <Icon className={`w-6 h-6 ${accent}`} />
+                <div className="blob mb-5" style={{ background: tint, color: iconColor }}>
+                  <Icon className="w-8 h-8" strokeWidth={2.2} />
                 </div>
-
-                <h3 className="text-xl font-bold text-white mb-1">{title}</h3>
-                <p className={`text-3xl font-bold mb-3 ${accent}`}>{price}</p>
-                <p className="text-white/90 text-sm leading-relaxed mb-6">
-                  {description}
-                </p>
-
-                <ul className="space-y-3 mb-6 flex-1">
+                <h3 className="font-display font-extrabold text-[25px] mb-2.5">{title}</h3>
+                <p className="text-[15px] leading-relaxed font-semibold text-[color:var(--ink-2)]">{description}</p>
+                <ul className="mt-5 grid gap-2.5">
                   {features.map((f) => (
-                    <li
-                      key={f}
-                      className="flex items-start gap-2.5 text-sm text-white/90"
-                    >
-                      <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                    <li key={f} className="flex gap-2.5 font-bold text-[14.5px]">
+                      <span className="flex-none w-[22px] h-[22px] rounded-full grid place-items-center text-white" style={{ background: tick }}>
+                        <Check className="w-3.5 h-3.5" strokeWidth={3.5} />
+                      </span>
                       {f}
                     </li>
                   ))}
                 </ul>
-
-                {note && (
-                  <p className="text-white/90 text-xs leading-relaxed mb-6 border-t border-white/10 pt-4">
-                    {note}
-                  </p>
-                )}
-
-                <a
-                  href="#contact"
-                  className={`w-full py-3 rounded-2xl text-sm font-bold text-center transition-all ${
-                    highlight
-                      ? 'bg-emerald-400 text-black hover:bg-emerald-300'
-                      : 'glass hover:bg-white/15 text-white'
-                  }`}
-                >
-                  Get a Quote
-                </a>
               </div>
-            ),
-          )}
+            </Reveal>
+          ))}
         </div>
 
-        {/* Hosting add-on */}
-        <div className="glass-card rounded-3xl p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center shrink-0">
-              <Server className="w-6 h-6 text-sky-300" />
-            </div>
-            <div>
-              <p className="text-white font-bold text-lg">
-                Hosting and Maintenance
-              </p>
-              <p className="text-white/90 text-sm mt-0.5">
-                I host and maintain your site so you never have to think about
-                it. Includes updates, backups, and support.
-              </p>
-            </div>
+        <Reveal>
+          <div className="text-center mt-16">
+            <a href="#contact" className="btn btn-white">Ask for a quote</a>
           </div>
-          <div className="text-center shrink-0">
-            <p className="text-3xl font-bold text-sky-300">
-              <span className="text-white/90 text-[20px]">Starts at </span>$25
-              <span className="text-lg text-white/90">/mo</span>
-            </p>
-            <p className="text-white/90 text-xs mt-1">Cancel anytime</p>
-          </div>
-        </div>
+        </Reveal>
       </div>
+
+      <Wave shape="c" />
     </section>
   );
 }

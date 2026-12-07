@@ -1,33 +1,44 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 
 const NAV_LINKS = [
-  { label: 'About',         href: '#about' },
-  { label: 'Projects',      href: '#projects' },
-  { label: 'Why Code Mack', href: '#why' },
-  { label: 'Contact',       href: '#contact' },
+  { label: 'Work',         href: '/#work' },
+  { label: 'Services',     href: '/#services' },
+  { label: 'How it works', href: '/#how' },
+  { label: 'Contact',      href: '/#contact' },
 ];
 
 function MenuIcon() {
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" />
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+      <line x1="4" y1="7" x2="20" y2="7" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="17" x2="20" y2="17" />
     </svg>
   );
 }
 
 function CloseIcon() {
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
       <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
     </svg>
   );
 }
 
+export function Logo({ dark = false }: { dark?: boolean }) {
+  const accent = dark ? 'var(--aqua)' : 'var(--ocean)';
+  return (
+    <span className={`font-display font-extrabold text-xl sm:text-[23px] tracking-tight ${dark ? 'text-white' : 'text-[color:var(--ink)]'}`}>
+      <span style={{ color: accent }}>{'<'}</span>CODE<span style={{ color: accent }}>{'://'}</span>MACK
+      <span style={{ color: accent }}>{'/>'}</span>
+    </span>
+  );
+}
+
 export function Navbar() {
-  const [scrolled,  setScrolled]  = useState(false);
-  const [menuOpen,  setMenuOpen]  = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -37,86 +48,64 @@ export function Navbar() {
   }, []);
 
   return (
-    <header
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${scrolled ? 'py-2' : 'py-3'}`}
-      style={{ pointerEvents: 'auto' }}
-    >
-      <div
-        className={`mx-auto transition-all duration-500 ${scrolled ? 'max-w-5xl' : 'max-w-6xl'}`}
-        style={{ paddingInline: scrolled ? 16 : 0 }}
-      >
+    <header className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${scrolled ? 'pt-2' : 'pt-4'}`}>
+      <div className="max-w-[1180px] mx-auto px-4 sm:px-7">
         <div
-          className="glass-navbar transition-all duration-500 rounded-2xl"
+          className="bg-white rounded-[30px] transition-shadow duration-300"
           style={{
-            background:   scrolled ? 'rgba(8, 37, 84, 0.42)' : 'rgba(8, 37, 84, 0.18)',
-            borderRadius: 18,
-            margin:       scrolled ? '0 8px' : 0,
+            boxShadow: scrolled
+              ? '0 14px 40px -12px rgba(11,46,107,.45)'
+              : '0 14px 40px -16px rgba(11,46,107,.35)',
           }}
         >
-          <div className="px-5 sm:px-6 h-16 flex items-center justify-between">
-            <a href="#top" className="flex items-center gap-2 hover:opacity-90 transition-opacity">
-              <span className="font-display font-bold text-xl sm:text-2xl tracking-tight">
-                <span style={{ color: 'var(--seafoam)' }}>{'<'}</span>
-                <span className="text-white">CODE</span>
-                <span style={{ color: 'var(--seafoam)' }}>{'://'}</span>
-                <span className="text-white">MACK</span>
-                <span style={{ color: 'var(--seafoam)' }}>{'/>'}</span>
-              </span>
-            </a>
+          <div className="flex items-center justify-between h-[60px] pl-5 sm:pl-6 pr-2.5">
+            <Link href="/#top" aria-label="CodeMack home" className="hover:opacity-85 transition-opacity">
+              <Logo />
+            </Link>
 
-            <nav className="hidden md:flex items-center gap-1">
+            <nav className="hidden md:flex items-center gap-1.5" aria-label="Main">
               {NAV_LINKS.map(({ label, href }) => (
-                <a
+                <Link
                   key={href}
                   href={href}
-                  className="px-3.5 py-2 text-white/90 hover:text-white text-[14px] font-medium transition-all rounded-lg hover:bg-white/10"
+                  className="px-4 py-2 rounded-full text-[15px] font-bold text-[color:var(--ink-2)] hover:text-[color:var(--ink)] hover:bg-[color:var(--sky)] transition-colors"
                 >
                   {label}
-                </a>
+                </Link>
               ))}
-              <a
-                href="#contact"
-                className="ml-2 px-4 py-2 rounded-full text-sm font-bold transition-all hover:scale-[1.04] active:scale-[0.97] whitespace-nowrap"
-                style={{
-                  background: 'linear-gradient(135deg, #ffd28a, #ff8a6b)',
-                  color: '#3a1a0f',
-                  boxShadow: '0 6px 18px -6px rgba(255, 138, 107, 0.6)',
-                }}
-              >
-                Get a Quote
-              </a>
             </nav>
 
-            <button
-              onClick={() => setMenuOpen(v => !v)}
-              className="md:hidden p-2 text-white/90 hover:text-white"
-              aria-label="Toggle menu"
-            >
-              {menuOpen ? <CloseIcon /> : <MenuIcon />}
-            </button>
+            <div className="flex items-center gap-1.5">
+              <Link href="/#contact" className="btn btn-coral btn-sm hidden sm:inline-flex">
+                Get a quote
+              </Link>
+              <button
+                onClick={() => setMenuOpen((v) => !v)}
+                className="md:hidden p-2.5 rounded-full text-[color:var(--ink)] hover:bg-[color:var(--sky)]"
+                aria-label="Toggle menu"
+                aria-expanded={menuOpen}
+              >
+                {menuOpen ? <CloseIcon /> : <MenuIcon />}
+              </button>
+            </div>
           </div>
 
           {menuOpen && (
-            <div className="md:hidden border-t border-white/10 px-5 py-3">
+            <nav className="md:hidden border-t border-[color:var(--sky)] px-3 py-3" aria-label="Mobile">
               {NAV_LINKS.map(({ label, href }) => (
-                <a
+                <Link
                   key={href}
                   href={href}
                   onClick={() => setMenuOpen(false)}
-                  className="block px-3 py-3 text-white text-sm font-semibold hover:bg-white/10 rounded-lg"
+                  className="block px-4 py-3 rounded-2xl text-[15px] font-bold text-[color:var(--ink)] hover:bg-[color:var(--sky)]"
                 >
                   {label}
-                </a>
+                </Link>
               ))}
-              <a
-                href="#contact"
-                onClick={() => setMenuOpen(false)}
-                className="mt-2 block text-center px-4 py-3 rounded-full text-sm font-bold"
-                style={{ background: 'linear-gradient(135deg, #ffd28a, #ff8a6b)', color: '#3a1a0f' }}
-              >
-                Get a Quote
-              </a>
-            </div>
+              <Link href="/#contact" onClick={() => setMenuOpen(false)} className="btn btn-coral btn-sm w-full mt-2 sm:hidden">
+                Get a quote
+              </Link>
+            </nav>
           )}
         </div>
       </div>

@@ -1,219 +1,153 @@
 @import "tailwindcss";
 
+/* ─────────────────────────────────────────────────────────────
+   CodeMack v3: bright ocean, bubbly, chunky. Tokens first.
+   ───────────────────────────────────────────────────────────── */
 :root {
-  --surface:  #b8e0ff;
-  --shallow:  #4db0ff;
-  --teal:     #1872d6;
-  --reef:     #0c3f8c;
-  --deep:     #082554;
-  --abyss:    #03102a;
-
-  --coral:    #ff8a6b;
-  --sand:     #ffd28a;
-  --seafoam:  #8fd4ff;
-  --lime:     #c8f471;
-
-  --text: #ffffff;
-  --text-dim: rgba(255, 255, 255, 0.86);
-  --text-faint: rgba(255, 255, 255, 0.62);
+  --ink:    #0b2e6b;  /* main text, dark buttons, footer */
+  --ink-2:  #41598a;  /* secondary text */
+  --ocean:  #1e7be0;
+  --aqua:   #3cc8ff;
+  --coral:  #ff7a59;
+  --sun:    #ffc94a;
+  --lime:   #8fdc5a;
+  --pink:   #ff8fc7;
+  --cream:  #fff8ef;  /* page background */
+  --sky:    #eaf6ff;  /* soft fills, inputs */
 }
 
 @layer base {
   * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
   html { scroll-behavior: smooth; }
-
   body {
     margin: 0;
-    background: #03102a;
-    color: var(--text);
+    background: var(--cream);
+    color: var(--ink);
     font-family: var(--font-sans);
     overflow-x: hidden;
     min-height: 100vh;
-    font-weight: 400;
   }
-
-  ::selection { background: rgba(255, 138, 107, 0.4); color: #fff; }
-
-  ::-webkit-scrollbar { width: 8px; }
-  ::-webkit-scrollbar-track { background: transparent; }
-  ::-webkit-scrollbar-thumb { background: rgba(143, 212, 255, 0.25); border-radius: 99px; }
-  ::-webkit-scrollbar-thumb:hover { background: rgba(143, 212, 255, 0.5); }
+  ::selection { background: rgba(255, 201, 74, 0.55); color: var(--ink); }
 }
 
-/* ── Ocean background (fixed, full-page depth gradient) ── */
-.ocean-bg {
-  position: fixed;
-  inset: 0;
-  z-index: -2;
+/* Component classes live in a layer so Tailwind utilities can override them. */
+@layer components {
+.font-display { font-family: var(--font-outfit); letter-spacing: -0.02em; }
+
+/* ── Chunky buttons ── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  font-weight: 800; font-size: 16px; padding: 16px 28px; border-radius: 999px;
+  white-space: nowrap; transition: transform .15s ease, box-shadow .15s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(2px); }
+.btn-sm { font-size: 14px; padding: 11px 20px; }
+.btn-coral { background: var(--coral); color: #fff; box-shadow: 0 5px 0 #d4502f, 0 16px 30px -10px rgba(255,122,89,.7); }
+.btn-white { background: #fff; color: var(--ink); box-shadow: 0 5px 0 #b9d8f5, 0 16px 30px -12px rgba(11,46,107,.35); }
+.btn-ink   { background: var(--ink); color: #fff; box-shadow: 0 5px 0 #061a40; }
+.btn-soft  { background: var(--sky); color: var(--ink); font-size: 14px; padding: 10px 16px; }
+
+/* ── Bubbles ── */
+.bub {
+  position: absolute; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.95) 0 8%, rgba(255,255,255,.35) 18%, rgba(255,255,255,.08) 55%, rgba(255,255,255,.22) 100%);
+  border: 1.5px solid rgba(255,255,255,.55);
+  box-shadow: inset -6px -10px 20px rgba(0,60,140,.12);
+}
+.bub-light {
+  border-color: #cfe6fb;
+  background: radial-gradient(circle at 32% 28%, #fff 0 9%, rgba(200,230,255,.5) 30%, rgba(200,230,255,.15));
+}
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+.bob  { animation: bob 6s ease-in-out infinite; }
+.bob2 { animation: bob 7.5s ease-in-out infinite -2s; }
+.bob3 { animation: bob 5s ease-in-out infinite -1s; }
+
+/* ── Waves between sections ── */
+.wave { position: absolute; left: 0; right: 0; width: 100%; display: block; pointer-events: none; }
+.wave-bottom { bottom: -1px; height: 110px; }
+.wave-top { top: -1px; height: 110px; transform: scaleY(-1); }
+
+/* ── Hero ── */
+.hero-bg {
   background:
-    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255, 240, 200, 0.18), transparent 60%),
-    linear-gradient(
-      180deg,
-      #5fb8ff 0%,  #3a9ff0 6%,  #1f86dc 14%, #1670c8 22%, #115ab0 32%,
-      #0d4798 42%, #0a3a82 54%, #082e6c 66%, #062354 78%, #041940 88%,
-      #021030 96%, #03102a 100%
-    );
-  pointer-events: none;
+    radial-gradient(ellipse 60% 50% at 80% 10%, rgba(255,236,170,.55), transparent 60%),
+    linear-gradient(180deg, #6fd3ff 0%, #38b2f5 35%, #1f8ae6 75%, #1a78d8 100%);
+}
+.h1-shadow { text-shadow: 0 4px 0 rgba(11,46,107,.12); }
+.highlight { background: linear-gradient(transparent 60%, rgba(255,201,74,.65) 60% 92%, transparent 92%); padding: 0 4px; }
+
+/* Device frames */
+.phone-frame {
+  border-radius: 44px; background: var(--ink); padding: 11px;
+  box-shadow: 0 40px 70px -24px rgba(6,26,64,.6);
+}
+.phone-frame > .screen { position: relative; height: 100%; border-radius: 34px; overflow: hidden; background: #fff; }
+.phone-frame .notch { position: absolute; z-index: 2; top: 10px; left: 50%; transform: translateX(-50%); width: 34%; height: 24px; border-radius: 20px; background: var(--ink); }
+.browser-frame { border-radius: 20px; overflow: hidden; background: #fff; border: 5px solid #fff; box-shadow: 0 40px 70px -24px rgba(6,26,64,.55); }
+.browser-dots { height: 26px; display: flex; align-items: center; gap: 6px; padding: 0 8px; }
+.browser-dots i { width: 10px; height: 10px; border-radius: 50%; background: #ff5f57; }
+.browser-dots i:nth-child(2) { background: #febc2e; }
+.browser-dots i:nth-child(3) { background: #28c840; }
+
+/* Pills / chips */
+.chip-glass {
+  display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 15px;
+  padding: 10px 18px; border-radius: 999px; color: #fff;
+  background: rgba(255,255,255,.16); border: 1.5px solid rgba(255,255,255,.4); backdrop-filter: blur(8px);
+}
+.chip-glass i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.tag-pill {
+  display: inline-flex; align-items: center; gap: 6px; font-weight: 800; font-size: 11.5px;
+  letter-spacing: .06em; text-transform: uppercase; padding: 5px 11px; border-radius: 999px;
 }
 
-/* ── Typography ── */
-.font-display { font-family: var(--font-outfit); letter-spacing: -0.01em; }
+/* ── Cards ── */
+.card-pop {
+  position: relative; border-radius: 32px; overflow: hidden; display: flex; flex-direction: column;
+  transition: transform .25s ease;
+  box-shadow: 0 6px 0 rgba(11,46,107,.07), 0 24px 50px -28px rgba(11,46,107,.4);
+}
+.card-pop:hover { transform: translateY(-6px) rotate(-.4deg); }
+.card-deco { position: absolute; border-radius: 50%; background: rgba(255,255,255,.35); pointer-events: none; }
+.icon-pop { border-radius: 24%; border: 4px solid #fff; box-shadow: 0 12px 22px -10px rgba(0,0,0,.4); }
 
-/* ── Glass ── */
-.glass {
-  background: rgba(255, 255, 255, 0.09);
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+/* ── Store badges ── */
+.badge {
+  display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px 0 11px;
+  border-radius: 12px; background: #000; color: #fff; line-height: 1; transition: transform .15s ease;
 }
-.glass-card {
-  background: rgba(255, 255, 255, 0.07);
-  backdrop-filter: blur(14px) saturate(135%);
-  -webkit-backdrop-filter: blur(14px) saturate(135%);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-}
-.glass-navbar {
-  background: rgba(8, 37, 84, 0.35);
-  backdrop-filter: blur(20px) saturate(160%);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 8px 32px -12px rgba(0, 0, 0, 0.35);
-}
+a.badge:hover { transform: translateY(-2px); }
+.badge small { display: block; font-size: 9.5px; font-weight: 600; }
+.badge strong { display: block; font-family: var(--font-outfit); font-weight: 600; font-size: 16.5px; letter-spacing: -.01em; margin-top: 2px; }
+.badge-soon { background: rgba(255,255,255,.55); color: var(--ink); border: 2px dashed rgba(11,46,107,.35); cursor: default; }
+.badge-soon strong { font-size: 14.5px; }
+.badge-web { background: var(--ink); }
+
+/* ── Services / steps ── */
+.blob { width: 72px; height: 72px; border-radius: 42% 58% 55% 45% / 50% 45% 55% 50%; display: grid; place-items: center; box-shadow: inset 0 -6px 0 rgba(0,0,0,.08); }
+.step-num { position: relative; width: 88px; height: 88px; border-radius: 50%; display: grid; place-items: center; color: #fff; box-shadow: 0 6px 0 rgba(0,0,0,.12), inset 0 -8px 0 rgba(0,0,0,.08); }
+.step-num::after { content: ""; position: absolute; top: 14px; left: 20px; width: 18px; height: 12px; border-radius: 50%; background: rgba(255,255,255,.6); transform: rotate(-30deg); }
 
 /* ── Reveal on scroll ── */
 .reveal {
   opacity: 0;
   transform: translateY(40px);
-  transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
   transition-delay: var(--reveal-delay, 0ms);
 }
 .reveal.is-visible { opacity: 1; transform: translateY(0); }
 .reveal-left  { transform: translateX(-48px); }
 .reveal-right { transform: translateX(48px); }
-.reveal-left.is-visible,
-.reveal-right.is-visible { transform: translateX(0); }
+.reveal-left.is-visible, .reveal-right.is-visible { transform: translateX(0); }
 .reveal-scale { transform: scale(0.94); }
 .reveal-scale.is-visible { transform: scale(1); }
 
-/* ── Bubbles ── */
-@keyframes rise {
-  0%   { transform: translate(0, 0) scale(0.8); opacity: 0; }
-  10%  { opacity: var(--b-op, 0.45); }
-  50%  { transform: translate(8px, -50vh) scale(1); }
-  90%  { opacity: var(--b-op, 0.45); }
-  100% { transform: translate(-6px, -110vh) scale(0.9); opacity: 0; }
-}
-.bubble {
-  position: absolute;
-  bottom: -40px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.85), rgba(255,255,255,0.15) 60%, transparent 75%);
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  animation: rise var(--b-dur, 14s) linear infinite;
-  animation-delay: var(--b-delay, 0s);
-  pointer-events: none;
-  filter: blur(0.3px);
 }
 
-/* ── Kelp / coral fronds ── */
-@keyframes sway {
-  0%, 100% { transform: rotate(-3deg) translateY(0); }
-  50%      { transform: rotate(3deg)  translateY(-6px); }
-}
-.frond { animation: sway 7s ease-in-out infinite; transform-origin: bottom center; }
-.frond.slow { animation-duration: 11s; }
-.frond.fast { animation-duration: 5s; }
-
-/* ── Light rays ── */
-@keyframes raySweep {
-  0%, 100% { transform: translateX(-4%) rotate(-8deg); opacity: 0.35; }
-  50%      { transform: translateX(4%)  rotate(-6deg); opacity: 0.55; }
-}
-.ray {
-  position: absolute;
-  top: -10%;
-  width: 12vw;
-  height: 130%;
-  background: linear-gradient(180deg, rgba(255, 250, 210, 0.28), rgba(255, 250, 210, 0));
-  filter: blur(8px);
-  mix-blend-mode: screen;
-  animation: raySweep 9s ease-in-out infinite;
-  pointer-events: none;
-}
-
-/* ── Plankton ── */
-@keyframes drift {
-  0%   { transform: translate(0, 0); }
-  100% { transform: translate(var(--dx, 30px), var(--dy, -120px)); }
-}
-.plankton {
-  position: absolute;
-  width: 3px; height: 3px;
-  border-radius: 50%;
-  background: rgba(200, 230, 255, 0.7);
-  box-shadow: 0 0 6px rgba(180, 220, 255, 0.75);
-  animation: drift var(--p-dur, 20s) linear infinite alternate;
-  pointer-events: none;
-}
-
-/* ── Fish silhouettes ── */
-@keyframes swim {
-  0%   { transform: translateX(-20vw) translateY(0); }
-  50%  { transform: translateX(40vw)  translateY(-20px); }
-  100% { transform: translateX(120vw) translateY(10px); }
-}
-.fish {
-  position: absolute;
-  animation: swim var(--f-dur, 60s) linear infinite;
-  animation-delay: var(--f-delay, 0s);
-  opacity: 0.32;
-  pointer-events: none;
-  filter: blur(0.5px);
-}
-
-/* ── Wave divider ── */
-.wave-divider {
-  position: absolute;
-  top: 0;
-  inset-inline: 0;
-  width: 100%;
-  height: 80px;
-  display: block;
-}
-
-/* ── Status dot pulse ── */
-@keyframes pulse-soft {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50%      { opacity: 0.55; transform: scale(1.4); }
-}
-.dot-pulse { animation: pulse-soft 2.4s ease-in-out infinite; }
-
-/* ── Hero "Dive in" indicator ── */
-@keyframes dive {
-  0%, 100% { transform: translateY(0);    opacity: 0.7; }
-  50%      { transform: translateY(10px); opacity: 1;   }
-}
-.dive { animation: dive 2.2s ease-in-out infinite; }
-
-/* ── Surface shimmer (hero top) ── */
-@keyframes shimmer {
-  0%, 100% { opacity: 0.5; transform: scaleY(1); }
-  50%      { opacity: 0.85; transform: scaleY(1.05); }
-}
-.surface-shimmer {
-  position: absolute;
-  top: 0; inset-inline: 0;
-  height: 8px;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
-  filter: blur(4px);
-  animation: shimmer 4s ease-in-out infinite;
-}
-
-/* ── Reduced motion ── */
 @media (prefers-reduced-motion: reduce) {
-  .bubble, .frond, .ray, .plankton, .fish, .dot-pulse, .dive, .surface-shimmer {
-    animation: none !important;
-  }
-  .reveal { transition: opacity 0.3s ease; transform: none !important; }
+  .bob, .bob2, .bob3 { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .card-pop:hover, .btn:hover { transform: none; }
 }

@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Old static design prototypes, not part of the app.
+    "designs/**",
   ]),
 ]);
 

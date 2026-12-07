@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Nunito, Outfit } from 'next/font/google';
 import './globals.css';
 import { ScrollToTop } from '@/components/ScrollToTop';
+import { SITE } from '@/lib/site';
 
 const nunito = Nunito({
   variable: '--font-sans',
@@ -15,20 +16,32 @@ const outfit = Outfit({
   weight: ['400', '500', '600', '700', '800'],
 });
 
+const TITLE = 'CodeMack | App & Web Development Studio in Sarasota, FL';
+
 export const metadata: Metadata = {
-  metadataBase: new URL('https://code-mack.dev'),
-  title: 'Code Mack | Web Developer in Sarasota, FL',
-  description: 'Custom websites and web apps built by Chris Mackall, a full-stack developer based in Sarasota, Florida. Fast, modern, mobile-first.',
-  keywords: ['web developer', 'sarasota', 'florida', 'freelance', 'next.js', 'react'],
+  metadataBase: new URL(SITE.url),
+  title: { default: TITLE, template: '%s' },
+  description: SITE.description,
+  applicationName: SITE.name,
+  keywords: [
+    'CodeMack', 'Code Mack', 'code-mack', 'app developer', 'mobile app development', 'iOS app development', 'Android app development',
+    'web developer Sarasota', 'website design Sarasota FL', 'Squarespace alternative',
+    'cheap website hosting', 'DoughMate', 'Puzzle Ops', 'Dragonwilds Tracker', 'Honeythorn Press website',
+  ],
+  alternates: { canonical: '/' },
   verification: {
     google: 'f5fy0Q1G2Zj71ada6JQGk2RodnjI3cWbNZNyEVdgcKY',
   },
   openGraph: {
-    title: 'Code Mack | Web Developer in Sarasota, FL',
-    description: 'Custom websites and web apps built by Chris Mackall.',
-    url: 'https://code-mack.dev',
+    title: TITLE,
+    description: SITE.description,
+    url: SITE.url,
+    siteName: SITE.name,
+    locale: 'en_US',
     type: 'website',
   },
+  twitter: { card: 'summary_large_image', title: TITLE, description: SITE.description },
+  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({
