@@ -10,6 +10,7 @@ import { JsonLd } from '@/components/json-ld';
 import { PageHero } from '@/components/layout/page-hero';
 import { APPS, STATUS_LABEL, getApp } from '@/lib/apps';
 import { appJsonLd } from '@/lib/structured-data';
+import { LEGAL_KINDS, LEGAL_LABEL, hasLegalPages } from '@/lib/app-legal';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -96,6 +97,15 @@ export default async function AppPage({ params }: Props) {
 
               {app.statusNote && <p className="mb-5 font-bold">{app.statusNote}</p>}
               <AppButtons app={app} />
+              {hasLegalPages(app.slug) && (
+                <p className="flex flex-wrap gap-x-5 gap-y-1 mt-6 text-sm font-bold">
+                  {LEGAL_KINDS.map((k) => (
+                    <Link key={k} href={`/apps/${app.slug}/${k}`} className="underline underline-offset-2">
+                      {LEGAL_LABEL[k]}
+                    </Link>
+                  ))}
+                </p>
+              )}
             </div>
           </div>
 

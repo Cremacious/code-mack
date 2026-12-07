@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import { SITE } from '@/lib/site';
 import { APPS } from '@/lib/apps';
 import { LOCAL_SERVICES } from '@/lib/local-services';
+import { LEGAL_KINDS, LEGAL_SLUGS } from '@/lib/app-legal';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -20,5 +21,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly' as const,
       priority: 0.9,
     })),
+    ...LEGAL_SLUGS.flatMap((slug) =>
+      LEGAL_KINDS.map((k) => ({
+        url: `${SITE.url}/apps/${slug}/${k}`,
+        lastModified: now,
+        changeFrequency: 'yearly' as const,
+        priority: 0.3,
+      })),
+    ),
   ];
 }
